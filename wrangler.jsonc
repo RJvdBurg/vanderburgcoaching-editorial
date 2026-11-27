@@ -1,0 +1,10 @@
+// Cloudflare Workers (static assets) - de site wordt bij elke push naar main
+// automatisch uitgerold via Cloudflare Workers Builds. Geen build-stap nodig: de HTML is al gebakken.
+{
+  "name": "vanderburgcoaching-editorial",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "none"
+  }
+}
