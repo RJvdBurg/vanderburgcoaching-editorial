@@ -1269,6 +1269,10 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .hp-recog-top .hp-intro{max-width:640px;margin:2.8rem auto 0}
 @media(max-width:640px){.hp-recog-top .hp-intro{margin-top:1.6rem}}
 
+/* Uitklap-pijltjes in het menu (user 2026-12-01): groter, alleen lijnen (chevron i.p.v. het driehoekje) */
+.nav-links li.has-sub>a::after{content:"";display:inline-block;font-size:inherit;width:.6em;height:.6em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.32em) rotate(45deg);margin-left:.65em;vertical-align:middle;opacity:.8;transition:transform .2s ease}
+.nav-links li.has-sub:hover>a::after,.nav-links li.has-sub:focus-within>a::after{transform:translateY(-.05em) rotate(225deg)}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
