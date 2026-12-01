@@ -581,6 +581,18 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .nav{height:auto;min-height:118px;align-items:center}
 .nav .logo img{height:104px}
 .hero{padding-top:calc(118px + clamp(2rem,6vw,4rem))!important}
+/* Groot logo bovenaan (hangt onder de balk uit, user 2026-12-01); bij scrollen terug naar compact.
+   Onder 1141px past het grotere menu niet naast het grote logo: dan het hamburgermenu. */
+@media(min-width:1025px) and (max-width:1140px){.nav-links,.nav .cta{display:none}.hamburger{display:flex}}
+@media(min-width:1141px){
+  .nav .logo{align-self:flex-start;align-items:flex-start;height:118px;padding-top:14px}
+  .nav .logo img{height:156px;transition:height .3s ease}
+  .site-header.scrolled .nav .logo{align-self:center;align-items:center;height:auto;padding-top:0}
+  .site-header.scrolled .nav .logo img{height:88px}
+  .nav-links a{font-size:.84rem}
+  .site-header .cta.btn-cta{padding:0 1.15rem;letter-spacing:.12em;min-height:46px;font-size:.7rem}
+}
+@media(min-width:1141px) and (max-width:1280px){.nav-links{gap:.8rem}.nav-links a{font-size:.74rem;letter-spacing:.12em}}
 @media(max-width:1024px){.nav{min-height:86px}.nav .logo img{height:68px}
   .hero{padding-top:calc(86px + clamp(2rem,6vw,4rem))!important}}
 
@@ -835,6 +847,8 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .hp-hero-copy{max-width:600px;padding-bottom:52px}
 /* --hh = grootte van "Relaties, Coaching"; de cursieve regel en de subregel zijn daar een stap kleiner */
 .hp-hero-copy{--hh:clamp(2.6rem,3.8vw,3.9rem)}
+.hp-hero .hp-eyebrow{font-size:.9rem;letter-spacing:.26em;gap:24px}
+.hp-hero .hp-eyebrow::after{width:80px}
 .hp-hero h1{font-size:var(--hh);line-height:1.07;letter-spacing:-.035em}
 .hp-hero h1 em{display:block;font-size:.84em}
 .hp-hero-sub{margin:1.5rem 0 0;font-family:var(--fdisplay);font-weight:400;font-size:calc(var(--hh)*.72);line-height:1.15;letter-spacing:-.02em;color:rgba(248,245,237,.88);text-wrap:balance}
@@ -1292,6 +1306,7 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
         h.style.background = 'rgba(4,44,47,' + (t * 0.97).toFixed(3) + ')';
         h.style.boxShadow = t > 0.02 ? ('0 2px 18px rgba(4,44,47,' + (t * 0.28).toFixed(3) + ')') : 'none';
         h.style.borderBottomColor = 'rgba(245,239,233,' + (t * 0.14).toFixed(3) + ')';
+        h.classList.toggle('scrolled', window.scrollY > 40);
       };
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
