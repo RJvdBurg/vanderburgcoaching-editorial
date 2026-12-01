@@ -625,9 +625,9 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 @media(min-width:1025px) and (max-width:1140px){.nav-links,.nav .cta{display:none}.hamburger{display:flex}}
 @media(min-width:1141px){
   .nav .logo{align-self:flex-start;align-items:flex-start;height:118px;padding-top:14px}
-  .nav .logo img{height:156px;transition:height .3s ease}
+  .nav .logo img{height:140px;transition:height .3s ease}
   .site-header.scrolled .nav .logo{align-self:center;align-items:center;height:auto;padding-top:0}
-  .site-header.scrolled .nav .logo img{height:88px}
+  .site-header.scrolled .nav .logo img{height:80px}
   .nav-links a{font-size:.84rem}
   .site-header .cta.btn-cta{padding:0 1.15rem;letter-spacing:.12em;min-height:46px;font-size:.7rem}
 }
@@ -882,15 +882,16 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .hp-hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:44% 36%;filter:brightness(.74) saturate(.62)}
 .hp-hero-wash{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,44,47,.25) 0%,rgba(4,44,47,.5) 44%,rgba(4,44,47,.92) 73%,rgba(4,44,47,.96) 100%),linear-gradient(0deg,rgba(4,44,47,.42),transparent 50%)}
 /* tekst begint op 60% van de breedte: rechts van Deborah, op het donkere deel */
-.hp-hero-inner{width:100%;padding:87px clamp(32px,3.6vw,52px) 0 60%}
-.hp-hero-copy{max-width:600px;padding-bottom:52px}
+.hp-hero-inner{width:100%;padding:87px clamp(32px,3.6vw,52px) 0 53%}
+.hp-hero-copy{max-width:720px;padding-bottom:52px}
 /* --hh = grootte van "Relaties, Coaching"; de cursieve regel en de subregel zijn daar een stap kleiner */
-.hp-hero-copy{--hh:clamp(2.6rem,3.8vw,3.9rem)}
+.hp-hero-copy{--hh:clamp(2.3rem,3.3vw,3.5rem)}
 .hp-hero .hp-eyebrow{font-size:.9rem;letter-spacing:.26em;gap:24px}
 .hp-hero .hp-eyebrow::after{width:80px}
 .hp-hero h1{font-size:var(--hh);line-height:1.07;letter-spacing:-.035em}
-.hp-hero h1 em{display:block;font-size:.84em}
-.hp-hero-sub{margin:1.5rem 0 0;font-family:var(--fdisplay);font-weight:400;font-size:calc(var(--hh)*.72);line-height:1.15;letter-spacing:-.02em;color:rgba(248,245,237,.88);text-wrap:balance}
+.hp-hero h1 em{display:block;font-size:.8em}
+.hp-hero-sub{margin:1.5rem 0 0;font-family:var(--fdisplay);font-weight:400;font-size:calc(var(--hh)*.66);line-height:1.15;letter-spacing:-.02em;color:rgba(248,245,237,.88);text-wrap:balance;white-space:nowrap}
+@media(max-width:1140px){.hp-hero-sub{white-space:normal}}
 .hp-hero .hp-line{width:76px;margin:2.5rem 0 2.4rem}
 .hp-edge{position:absolute;bottom:35px;left:max(52px,calc((100% - 1320px)/2));font-size:.62rem;letter-spacing:.3em;opacity:.6}
 
