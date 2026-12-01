@@ -1382,6 +1382,12 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .hp-vision p+p{margin-top:1.3rem}
 .hp-vision .btn{margin-top:2.4rem}
 @media(max-width:640px){.hp-vision .btn{margin-top:1.9rem}}
+/* "Je wilt dat het verandert." op 1 regel in hetzelfde font: tekstblok zo breed als die regel (~10.5x kopgrootte), kleinere zijmarges */
+@media(min-width:1150px){
+  .hp-vision-inner{--vh:clamp(2.8rem,3.9vw,4.3rem);width:min(100% - 80px,max(570px,calc(var(--vh)*10.5)))}
+  .hp-vision h2{font-size:var(--vh)}
+  .hp-vision .hp-l1{white-space:nowrap}
+}
 
 </style>
 <!-- CMS:THEMECSS:END -->
@@ -1426,7 +1432,7 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 <section class="hp-sec hp-vision" aria-label="Visie">
   <div class="hp-vision-copy">
     <div class="hp-vision-inner">
-      <h2>Je wilt dat het verandert. Maar wat houdt het in stand?</h2>
+      <h2><span class="hp-l1">Je wilt dat het verandert.</span> Maar wat houdt het in stand?</h2>
       <span class="hp-line"></span>
       <p>Je hebt al van alles geprobeerd. Het gesprek opnieuw aangaan, je aanpassen, grenzen stellen of juist nog harder je best doen. Toch blijven dezelfde frustraties terugkomen. Je voelt je niet gehoord, neemt steeds te veel op je of merkt dat de afstand tot anderen groeit.</p>
       <p>En soms houden we, zonder het te beseffen, met onze eigen gedragingen precies datgene in stand wat we zo graag willen veranderen.</p>
