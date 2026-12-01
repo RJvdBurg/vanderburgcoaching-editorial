@@ -1378,6 +1378,13 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .nav-links li.has-sub>a::after{content:"";display:inline-block;font-size:inherit;width:.72em;height:.6em;margin-left:.35em;vertical-align:middle;transform:translateY(-.08em);background:currentColor;opacity:.85;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 1.2h10L6 8.8z' fill='%23000' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 1.2h10L6 8.8z' fill='%23000' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;border:0;transition:transform .2s ease}
 .nav-links li.has-sub:hover>a::after,.nav-links li.has-sub:focus-within>a::after{transform:translateY(-.08em) rotate(180deg)}
 
+/* Visie-sectie (user 2026-12-01): vraag als cursieve Playfair-regel, twee alinea's, knop "Ontdek mijn werkwijze" */
+.hp-vision .hp-vision-q{font-family:var(--fdisplay);font-style:italic;font-size:1.45rem;line-height:1.4;color:var(--purple);letter-spacing:-.005em;margin:0 0 1.4rem}
+.hp-vision .hp-vision-q+p{margin-top:0}
+.hp-vision p+p{margin-top:1.3rem}
+.hp-vision .btn{margin-top:2.4rem}
+@media(max-width:640px){.hp-vision .hp-vision-q{font-size:1.25rem}.hp-vision .btn{margin-top:1.9rem}}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
@@ -1423,8 +1430,10 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
     <div class="hp-vision-inner">
       <h2>Wat je ziet, is niet altijd wat er werkelijk speelt.</h2>
       <span class="hp-line"></span>
-      <p>De één loopt vast in communicatie, de ander ervaart druk of vindt het moeilijk om grenzen te stellen. Achter ons gedrag schuilen vaak diepere overtuigingen, beschermingsmechanismen en verlangens die bepalen hoe we naar onszelf en anderen kijken. Zolang we alleen kijken naar wat er gebeurt, blijft onzichtbaar waarom patronen zich blijven herhalen. In mijn werk onderzoeken we wat ons werkelijk beweegt en waar ruimte ontstaat voor verandering.</p>
-      <a class="textlink" href="werkwijze.html">Meer over mijn werkwijze →</a>
+      <p class="hp-vision-q">Je wilt dat het verandert. Maar wat houdt het in stand?</p>
+      <p>Je hebt al van alles geprobeerd. Het gesprek opnieuw aangaan, je aanpassen, grenzen stellen of juist nog harder je best doen. Toch blijven dezelfde frustraties terugkomen. Je voelt je niet gehoord, neemt steeds te veel op je of merkt dat de afstand tot anderen groeit.</p>
+      <p>En soms houden we, zonder het te beseffen, met onze eigen gedragingen precies datgene in stand wat we zo graag willen veranderen.</p>
+      <a href="werkwijze.html" class="btn btn-cta">Ontdek mijn werkwijze</a>
     </div>
   </div>
   <div class="hp-photo"><img src="assets/home-visie.webp" alt="" width="1122" height="1402" loading="lazy"></div>
