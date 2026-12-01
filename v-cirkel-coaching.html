@@ -625,7 +625,8 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
    Onder 1300px past het menu (16px) niet naast het grote logo: dan het hamburgermenu. */
 @media(min-width:1025px) and (max-width:1299px){.nav-links,.nav .cta{display:none}.hamburger{display:flex}}
 @media(min-width:1141px){
-  .nav .logo{align-self:flex-start;align-items:flex-start;height:118px;padding-top:14px}
+  /* vaste breedte (= breedte groot logo), logo rechts uitgelijnd: bij krimpen blijven rechterrand logo en menu-items op hun plek */
+  .nav .logo{align-self:flex-start;align-items:flex-start;justify-content:flex-end;width:252px;height:118px;padding-top:14px}
   .nav .logo img{height:140px;transition:height .3s ease}
   .site-header.scrolled .nav .logo{align-self:center;align-items:center;height:auto;padding-top:0}
   .site-header.scrolled .nav .logo img{height:80px}
