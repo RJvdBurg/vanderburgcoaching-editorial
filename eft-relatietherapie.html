@@ -880,8 +880,11 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 /* tekst begint op 60% van de breedte: rechts van Deborah, op het donkere deel */
 .hp-hero-inner{width:100%;padding:87px clamp(32px,3.6vw,52px) 0 60%}
 .hp-hero-copy{max-width:600px;padding-bottom:52px}
-.hp-hero h1{font-size:clamp(2.6rem,3.8vw,3.9rem);line-height:1.07;letter-spacing:-.035em}
-.hp-hero-sub{margin:1.7rem 0 0;font-family:var(--fbody);font-size:clamp(1.05rem,1.25vw,1.22rem);line-height:1.5;letter-spacing:.01em;color:rgba(248,245,237,.86)}
+/* --hh = grootte van "Relaties, Coaching"; de cursieve regel en de subregel zijn daar een stap kleiner */
+.hp-hero-copy{--hh:clamp(2.6rem,3.8vw,3.9rem)}
+.hp-hero h1{font-size:var(--hh);line-height:1.07;letter-spacing:-.035em}
+.hp-hero h1 em{display:block;font-size:.84em}
+.hp-hero-sub{margin:1.5rem 0 0;font-family:var(--fdisplay);font-weight:400;font-size:calc(var(--hh)*.72);line-height:1.15;letter-spacing:-.02em;color:rgba(248,245,237,.88);text-wrap:balance}
 .hp-hero .hp-line{width:76px;margin:2.5rem 0 2.4rem}
 .hp-edge{position:absolute;bottom:35px;left:max(52px,calc((100% - 1320px)/2));font-size:.62rem;letter-spacing:.3em;opacity:.6}
 
@@ -1013,7 +1016,7 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
   .hp-hero-wash{background:linear-gradient(0deg,rgba(4,44,47,.98) 0%,rgba(4,44,47,.88) 34%,rgba(4,44,47,.2) 64%,rgba(4,44,47,.45) 100%)}
   .hp-hero-inner{margin-inline:auto;padding:0 0 90px}
   .hp-hero-copy{width:100%;max-width:620px;padding:0}
-  .hp-hero h1{font-size:3.2rem}
+  .hp-hero-copy{--hh:3.2rem}
   .hp-recog-top{gap:40px}
   .hp-vision-inner{width:calc(100% - 60px)}
   .hp-vision,.hp-vision .hp-photo{min-height:650px}
@@ -1029,7 +1032,8 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
   .hp-hero-wash{background:linear-gradient(0deg,rgba(4,44,47,.98) 0%,rgba(4,44,47,.9) 32%,rgba(4,44,47,.25) 66%,rgba(4,44,47,.5) 100%)}
   .hp-hero-inner{padding:0 0 95px}
   .hp-hero-copy{width:100%;padding:0}
-  .hp-hero h1{font-size:clamp(2.7rem,11vw,4rem);line-height:1.1}
+  .hp-hero-copy{--hh:clamp(2.7rem,11vw,4rem)}
+  .hp-hero h1{line-height:1.1}
   .hp-hero .hp-line{margin:1.6rem 0 1.7rem}
   .hp-edge{display:none}
   .hp-recog{padding:4.9rem 0 4.4rem}
