@@ -1260,6 +1260,10 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .hp-offer .hp-head h2{margin-top:-.14em}
 .hp-method .hp-head h2{margin-top:-.14em}
 
+/* Meer ruimte tussen de menupunten (user 2026-12-01): groeit mee met de schermbreedte zolang het past
+   (13px bij 1400, ~20px bij 1460, ~26px bij 1512, max 36px vanaf ~1600px) */
+@media(min-width:1400px){.nav-links{gap:clamp(.8rem,calc(.8rem + (100vw - 1400px) * .117),2.25rem)}}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
