@@ -1367,10 +1367,12 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
    "Wat ooit vanzelfsprekend voelde," op 1 regel; blok (kop + tekst) precies zo breed als die regel (~14x de kopgrootte). */
 .hp-recog-top{--rh:clamp(3rem,4.4vw,4.8rem);display:block;text-align:center;max-width:calc(var(--rh)*14.1);margin-left:auto;margin-right:auto}
 .hp-recog-top h2{margin-top:0;font-size:var(--rh)}
-.hp-recog-top .hp-intro{max-width:none;margin:2.8rem auto 0}
+.hp-recog-top .hp-intro{max-width:none;margin:2.8rem auto 0;padding-bottom:0}
+/* ruimte onder de cursieve zin tot de lijn 25% kleiner (user 2026-12-01): 108px -> 81px, mobiel 60px -> 45px */
+.hp-recog .hp-recog-top{margin-bottom:5.06rem}
 @media(min-width:1025px){.hp-recog-top .hp-l1{white-space:nowrap}}
 @media(max-width:1024px){.hp-recog-top{max-width:900px}.hp-recog-top h2{text-wrap:balance}}
-@media(max-width:640px){.hp-recog-top{--rh:clamp(2.3rem,9vw,3.2rem)}.hp-recog-top .hp-intro{margin-top:1.6rem}}
+@media(max-width:640px){.hp-recog .hp-recog-top{margin-bottom:2.8rem}.hp-recog-top{--rh:clamp(2.3rem,9vw,3.2rem)}.hp-recog-top .hp-intro{margin-top:1.6rem}}
 
 /* Uitklap-pijltjes in het menu (user 2026-12-01): groter, gevuld driehoekje dicht bij het woord, volgt de tekstkleur */
 .nav-links li.has-sub>a::after{content:"";display:inline-block;font-size:inherit;width:.72em;height:.6em;margin-left:.35em;vertical-align:middle;transform:translateY(-.08em);background:currentColor;opacity:.85;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 1.2h10L6 8.8z' fill='%23000' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 1.2h10L6 8.8z' fill='%23000' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;border:0;transition:transform .2s ease}
