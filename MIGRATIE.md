@@ -109,10 +109,12 @@ van de twee "primair" is.
 - WordPress-techniek (`/wp-content/`, `/wp-admin`, `/feed`, ...) geeft 410;
 - onbekende adressen krijgen een nette 404-pagina.
 
-**Aandachtspunten (nog te beslissen):**
-1. `/coaching-noordwijk/` gaat naar `coaching.html`, maar die title noemt Noordwijk niet. Voorstel: plaatsnaam in de
-   titles van `coaching.html` en `relaties.html`, zodat de lokale zoekwoorden behouden blijven.
-2. Er is nog geen `og:image` (deelafbeelding voor social media en WhatsApp-previews); WordPress had er wel een.
-3. Na livegang 4-6 weken Search Console volgen (dekking, 404's, posities op "relatietherapie Noordwijk",
+**Gedaan (9-12-2026):** "Noordwijk" staat in de titles van `coaching.html` en `relaties.html`. Elke pagina heeft een
+deelafbeelding (`assets/share.jpg`, 1200x630), ingesteld in `site.json -> share`. Een pagina kan een eigen afbeelding
+krijgen via `share.pages`, bijvoorbeeld `"relaties.html": "assets/share-relaties.jpg"`, en daarna opnieuw bakken.
+De afbeelding werkt pas in previews als de site live staat, omdat de URL naar vanderburgcoaching.com wijst.
+
+**Aandachtspunten:**
+1. Na livegang 4-6 weken Search Console volgen (dekking, 404's, posities op "relatietherapie Noordwijk",
    "coaching Noordwijk", "relatietherapie Katwijk").
-4. Het contactformulier opent een e-mail (`mailto`). Het telt niet als conversie, net als op WordPress, waar geen formulier was.
+2. Het contactformulier opent een e-mail (`mailto`). Het telt niet als conversie, net als op WordPress, waar geen formulier was.
