@@ -114,6 +114,15 @@ deelafbeelding (`assets/share.jpg`, 1200x630), ingesteld in `site.json -> share`
 krijgen via `share.pages`, bijvoorbeeld `"relaties.html": "assets/share-relaties.jpg"`, en daarna opnieuw bakken.
 De afbeelding werkt pas in previews als de site live staat, omdat de URL naar vanderburgcoaching.com wijst.
 
+**Lokale SEO (9-12-2026, op basis van Search Console):**
+- `relatietherapie.html` is samengevoegd in `relaties.html` en `individuele-coaching.html` in `coaching.html` (301-redirects),
+  zodat er per onderwerp één Noordwijk-pagina is. Daarvoor concurreerden twee pagina's om "relatietherapie noordwijk" (positie 13)
+  en "coach(ing) noordwijk".
+- De Katwijk-pagina is versterkt met traject, praktische info, extra FAQ en interne links vanaf Relaties en Werkgebied.
+- "Bollenstreek" staat nu in de teksten (Relaties, Coaching, Werkgebied-titel, homepage-omschrijving) en in `areaServed`.
+- Nieuwe pagina `eft-relatietherapie-leiden.html`, voor zoekopdrachten als "eft leiden", gelinkt vanaf Relaties en Werkgebied.
+- FAQPage-structured data op Relaties, Coaching, Katwijk en Leiden, gegenereerd uit de zichtbare vragen.
+
 **Aandachtspunten:**
 1. Na livegang 4-6 weken Search Console volgen (dekking, 404's, posities op "relatietherapie Noordwijk",
    "coaching Noordwijk", "relatietherapie Katwijk").

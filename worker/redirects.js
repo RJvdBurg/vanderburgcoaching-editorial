@@ -4,7 +4,7 @@
 export const REDIRECTS = {
   // pagina's (page-sitemap.xml)
   '/v-crirkle-coaching': '/v-cirkel-coaching.html',
-  '/individuele-coaching-voor-proffesionals': '/individuele-coaching.html',
+  '/individuele-coaching-voor-proffesionals': '/coaching.html',
   '/coaching-noordwijk': '/coaching.html',
   '/burn-out-en-stress-coaching': '/burn-out-stress-coaching.html',
   '/over-deborah': '/over-deborah.html',
@@ -20,12 +20,15 @@ export const REDIRECTS = {
   '/expertises': '/methode.html',
   // werden intern gelinkt maar gaven 404 of een eigen WP-redirect
   '/eft-relatietherapie': '/eft-relatietherapie.html',
-  '/relatietherapie': '/relatietherapie.html',
+  '/relatietherapie': '/relaties.html',
   '/kennismaking': '/kennismaking.html',
   '/diensten': '/aanbod.html',
   // gevonden in Search Console (9-12-2026), niet in de WordPress-sitemap
-  '/individuele-coaching-noordwijk': '/individuele-coaching.html',
+  '/individuele-coaching-noordwijk': '/coaching.html',
   '/aanpak': '/werkwijze.html',
+  // samengevoegd op de nieuwe site (9-12-2026): één pagina per onderwerp voor Noordwijk
+  '/relatietherapie.html': '/relaties.html',
+  '/individuele-coaching.html': '/coaching.html',
   // archieven
   '/category/uncategorized': '/artikelen.html',
   '/tag/coaching': '/coaching.html',
