@@ -1,6 +1,9 @@
 .git
 .github
 README.md
+MIGRATIE.md
 wrangler.jsonc
 .assetsignore
 node_modules
+worker
+scripts

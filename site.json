@@ -133,7 +133,17 @@
       "phoneHref": "tel:+31851249076",
       "email": "deborah@vanderburgcoaching.com"
     },
-    "bottom": "© 2026 Van der Burg Coaching & Relatietherapie · Noordwijk"
+    "bottom": "© 2026 Van der Burg Coaching & Relatietherapie · Noordwijk",
+    "legal": [
+      {
+        "href": "privacy-beleid.html",
+        "label": "Privacybeleid"
+      },
+      {
+        "href": "cookiebeleid.html",
+        "label": "Cookiebeleid"
+      }
+    ]
   },
   "social": [
     {
@@ -145,12 +155,66 @@
       "label": "Instagram",
       "short": "ig",
       "href": "https://www.instagram.com/vanderburg_coaching/"
+    },
+    {
+      "label": "Podcast op Spotify",
+      "short": "sp",
+      "href": "https://open.spotify.com/show/58unEGkfAVBFDEwpIHtx9W"
     }
   ],
   "whatsapp": {
     "number": "31851249076",
     "text": "Hoi Deborah, ik heb een vraag.",
-    "label": "Hoe kan ik je helpen?"
+    "label": "Hoe kan ik je helpen?",
+    "class": "qlwapp__button"
   },
-  "logoMark": "assets/vanderburg-logo-header.svg"
+  "logoMark": "assets/vanderburg-logo-header.svg",
+  "tracking": {
+    "hosts": [
+      "vanderburgcoaching.com",
+      "www.vanderburgcoaching.com"
+    ],
+    "googleTag": "GT-K5QZ682L",
+    "gtm": "GTM-KJVLT4J",
+    "ads": "AW-10834379569",
+    "conv": {
+      "email": "Wud1CMfSwMgdELGGnq4o",
+      "tel": "RqJcCN7zwcgdELGGnq4o",
+      "telContact": "aTsECLuYl6MdELGGnq4o"
+    },
+    "region": [
+      "AT",
+      "BE",
+      "BG",
+      "CH",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IS",
+      "IT",
+      "LI",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ]
+  }
 }

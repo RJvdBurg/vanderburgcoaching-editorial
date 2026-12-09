@@ -1,9 +1,9 @@
 {
   "siteName": "Van der Burg Coaching",
-  "siteUrl": "https://rjvdburg.github.io/vanderburgcoaching-editorial",
+  "siteUrl": "https://vanderburgcoaching.com",
   "branch": "main",
   "imgDir": "images",
-  "ga4": "GT-K5QZ682L",
+  "ga4": "",
   "model": "gemini-flash-latest",
   "autoJsonld": true,
   "themeUrl": "https://rjvdburg.github.io/vanderburg-editorial-theme/theme.css",

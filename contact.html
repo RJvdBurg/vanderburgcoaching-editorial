@@ -2,6 +2,59 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- CMS:TRACKING:START -->
+<script>(function trackingBoot(T) {
+    var w = window, d = document, live = (T.hosts || []).indexOf(location.hostname) > -1;
+    try {
+      var q = location.search;
+      if (/[?&]vdb_track=1\b/.test(q)) sessionStorage.setItem('vdb_track', '1');
+      if (/[?&]vdb_track=0\b/.test(q)) sessionStorage.removeItem('vdb_track');
+      if (sessionStorage.getItem('vdb_track') === '1') live = true;
+    } catch (e) {}
+    w.dataLayer = w.dataLayer || [];
+    var gtag = w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+    var G = 'granted', D = 'denied', KEY = 'vdb_consent', MAX = 365 * 864e5;
+    gtag('consent', 'default', { ad_personalization: D, ad_storage: D, ad_user_data: D, analytics_storage: D,
+      functionality_storage: D, security_storage: D, personalization_storage: D, region: T.region, wait_for_update: 500 });
+    var map = function (c) {
+      return { analytics_storage: c.s ? G : D, ad_storage: c.m ? G : D, ad_user_data: c.m ? G : D, ad_personalization: c.m ? G : D,
+        personalization_storage: c.p ? G : D, functionality_storage: G, security_storage: G };
+    };
+    var get = function () {
+      try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); return c && c.t && (Date.now() - c.t) < MAX ? c : null; }
+      catch (e) { return null; }
+    };
+    w.vdbConsent = {
+      get: get,
+      set: function (c) {
+        c = { v: 1, t: Date.now(), s: !!c.s, m: !!c.m, p: !!c.p };
+        try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+        gtag('consent', 'update', map(c));
+        w.dataLayer.push({ event: 'vdb_consent_update', consent_statistics: c.s, consent_marketing: c.m, consent_preferences: c.p });
+        return c;
+      }
+    };
+    var cur = get(); if (cur) gtag('consent', 'update', map(cur));
+    w.__vdbTracking = live;
+    if (!live) return;
+    var load = function (src) { var s = d.createElement('script'); s.async = true; s.src = src; (d.head || d.documentElement).appendChild(s); };
+    if (T.googleTag) {
+      gtag('set', 'linker', { domains: [T.hosts[0]] }); gtag('js', new Date()); gtag('config', T.googleTag);
+      load('https://www.googletagmanager.com/gtag/js?id=' + T.googleTag);
+    }
+    if (T.gtm) { w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); load('https://www.googletagmanager.com/gtm.js?id=' + T.gtm); }
+    if (T.ads && T.conv) d.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"], a[href^="tel:"]') : null;
+      if (!a) return;
+      var send = function (l) { if (l) gtag('event', 'conversion', { send_to: T.ads + '/' + l }); };
+      if ((a.getAttribute('href') || '').toLowerCase().indexOf('mailto:') === 0) send(T.conv.email);
+      else {
+        send(T.conv.tel);
+        if (T.conv.telContact && /(^|\/)contact(\.html)?\/?$/.test(location.pathname) && a.closest('main')) send(T.conv.telContact);
+      }
+    }, true);
+  })({"hosts":["vanderburgcoaching.com","www.vanderburgcoaching.com"],"googleTag":"GT-K5QZ682L","gtm":"GTM-KJVLT4J","ads":"AW-10834379569","conv":{"email":"Wud1CMfSwMgdELGGnq4o","tel":"RqJcCN7zwcgdELGGnq4o","telContact":"aTsECLuYl6MdELGGnq4o"},"region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"]});</script>
+<!-- CMS:TRACKING:END -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact - Van der Burg Coaching Noordwijk</title>
 <meta name="description" content="Neem contact op met Van der Burg Coaching in Noordwijk. Plan een gratis kennismakingsgesprek. Offemweg 47, 2201 HB Noordwijk · 085-1249076.">
@@ -119,11 +172,6 @@
   ]
 }
 </script>
-
-<!-- CMS:GA4:START -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GT-K5QZ682L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GT-K5QZ682L');</script>
-<!-- CMS:GA4:END -->
 <!-- CMS:JSONLD:START --><!-- CMS:JSONLD:END -->
 <!-- CMS:THEMECSS:START -->
 <style>
@@ -1264,6 +1312,41 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
    (13px bij 1400, ~20px bij 1460, ~26px bij 1512, max 36px vanaf ~1600px) */
 @media(min-width:1400px){.nav-links{gap:clamp(.8rem,calc(.8rem + (100vw - 1400px) * .117),2.25rem)}}
 
+/* Cookiebanner (dec 2026): zelfde keuzes als de Complianz-banner op WordPress, in de huisstijl.
+   Links onder (rechts onder staat de WhatsApp-knop); op mobiel over de volle breedte onderaan. */
+.cc{position:fixed;left:22px;bottom:22px;z-index:500;width:min(460px,calc(100vw - 44px));max-height:calc(100vh - 44px);overflow:auto;
+  background:var(--n50);color:var(--purple);border:1px solid var(--beige);border-radius:16px;box-shadow:0 12px 40px rgba(4,44,47,.22);
+  padding:1.5rem 1.5rem 1.2rem;font-family:var(--fbody);font-size:1rem;line-height:1.55;display:none}
+.cc.is-open{display:block}
+.cc [hidden]{display:none!important}
+.cc-t{font-family:var(--fdisplay);font-size:1.35rem;font-weight:500;margin:0 0 .6rem;color:var(--purple)}
+.cc-m{margin:0 0 1rem;color:var(--purple)}
+.cc-cats{display:flex;flex-direction:column;gap:.7rem;margin:0 0 1rem}
+.cc-cat{display:block;border-top:1px solid rgba(4,44,47,.12);padding-top:.7rem;cursor:pointer}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cc-name{font-weight:600}
+.cc-always{font-weight:500;color:var(--teal)}
+.cc-cat input{width:22px;height:22px;accent-color:var(--purple);flex-shrink:0;cursor:pointer}
+.cc-desc{display:block;margin-top:.3rem;color:var(--n500)}
+.cc-btns{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.cc-btn{font-family:var(--fbody);font-size:1rem;font-weight:600;min-height:46px;padding:0 1.4rem;border-radius:999px;cursor:pointer;
+  border:1px solid var(--purple);background:transparent;color:var(--purple);flex:1 1 auto}
+.cc-btn:hover{background:rgba(4,44,47,.06)}
+.cc-btn.cc-acc{background:var(--purple);color:var(--n50)}
+.cc-btn.cc-acc:hover{background:var(--pink-hover)}
+.cc-more{font-family:var(--fbody);font-size:1rem;font-weight:500;background:none;border:0;padding:.4rem 0;color:var(--purple);text-decoration:underline;cursor:pointer}
+.cc-links{display:flex;gap:1.2rem;margin:.9rem 0 0}
+.cc-links a{color:var(--purple);text-decoration:underline}
+.cc :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.cc{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:1.2rem 1rem 1rem}}
+/* footer: privacy/cookie-links + cookie-instellingen */
+.footer-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:.6rem}
+.footer-legal a,.footer-cc{color:rgba(255,255,255,.7);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.footer-legal a:hover,.footer-cc:hover{color:#fff}
+/* juridische pagina's */
+.legal-page .prose h2{font-size:1.5rem}
+.legal-page .prose ul{list-style:disc}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
@@ -1360,8 +1443,8 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 </section>
 </main>
 <!-- CMS:CHROME:START -->
-<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="flogo"><img src="assets/vanderburg-logo-white.svg" alt="Van der Burg Coaching"></div><p>Waar zelfkennis de basis vormt voor groei. Ontdek wie je bent en versterk je relaties.</p><div class="social"><a href="https://www.linkedin.com/in/deborah-van-der-burg-27343b9/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/vanderburg_coaching/" target="_blank" rel="noopener" aria-label="Instagram">ig</a></div></div><div><h4>Navigatie</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="over-deborah.html">Over Deborah</a></li><li><a href="aanbod.html">Aanbod</a></li><li><a href="werkwijze.html">Werkwijze</a></li><li><a href="methode.html">Methode</a></li><li><a href="artikelen.html">Artikelen</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Aanbod</h4><ul class="footer-links"><li><a href="relaties.html">Relaties</a></li><li><a href="coaching.html">Coaching</a></li><li><a href="training.html">Training</a></li><li><a href="tarieven.html">Tarieven</a></li></ul></div><div class="footer-contact"><h4>Contact</h4><p>Offemweg 47<br>2201 HB Noordwijk</p><p><a href="tel:+31851249076">085-1249076</a></p><p><a href="mailto:deborah@vanderburgcoaching.com">deborah@vanderburgcoaching.com</a></p></div></div><div class="footer-bottom">© 2026 Van der Burg Coaching &amp; Relatietherapie · Noordwijk</div></div></footer>
-<a class="wa-float" href="https://wa.me/31851249076?text=Hoi%20Deborah%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp - Hoe kan ik je helpen?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Hoe kan ik je helpen?</span></a>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="flogo"><img src="assets/vanderburg-logo-white.svg" alt="Van der Burg Coaching"></div><p>Waar zelfkennis de basis vormt voor groei. Ontdek wie je bent en versterk je relaties.</p><div class="social"><a href="https://www.linkedin.com/in/deborah-van-der-burg-27343b9/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/vanderburg_coaching/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://open.spotify.com/show/58unEGkfAVBFDEwpIHtx9W" target="_blank" rel="noopener" aria-label="Podcast op Spotify">sp</a></div></div><div><h4>Navigatie</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="over-deborah.html">Over Deborah</a></li><li><a href="aanbod.html">Aanbod</a></li><li><a href="werkwijze.html">Werkwijze</a></li><li><a href="methode.html">Methode</a></li><li><a href="artikelen.html">Artikelen</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Aanbod</h4><ul class="footer-links"><li><a href="relaties.html">Relaties</a></li><li><a href="coaching.html">Coaching</a></li><li><a href="training.html">Training</a></li><li><a href="tarieven.html">Tarieven</a></li></ul></div><div class="footer-contact"><h4>Contact</h4><p>Offemweg 47<br>2201 HB Noordwijk</p><p><a href="tel:+31851249076">085-1249076</a></p><p><a href="mailto:deborah@vanderburgcoaching.com">deborah@vanderburgcoaching.com</a></p></div></div><div class="footer-bottom">© 2026 Van der Burg Coaching &amp; Relatietherapie · Noordwijk<span class="footer-legal"><a href="privacy-beleid.html">Privacybeleid</a><a href="cookiebeleid.html">Cookiebeleid</a><button type="button" class="footer-cc" data-cc-open>Cookie-instellingen</button></span></div></div></footer>
+<a class="wa-float qlwapp__button" href="https://wa.me/31851249076?text=Hoi%20Deborah%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp - Hoe kan ik je helpen?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Hoe kan ik je helpen?</span></a>
 <script>window.__contactEmail="deborah@vanderburgcoaching.com";(function wireBehaviour() {
     var h = document.getElementById('siteHeader');
     if (h) {
@@ -1487,6 +1570,54 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
         window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
     }
+  })();(function consentUI() {
+    var C = window.vdbConsent;
+    if (!C || document.getElementById('ccBox')) return;
+    var cats = [
+      ['f', 'Functioneel', 'De technische opslag of toegang is strikt noodzakelijk voor het legitieme doel het gebruik mogelijk te maken van een specifieke dienst waarom de abonnee of gebruiker uitdrukkelijk heeft gevraagd, of met als enig doel de uitvoering van de transmissie van een communicatie over een elektronisch communicatienetwerk.', 1],
+      ['p', 'Voorkeuren', 'De technische opslag of toegang is noodzakelijk voor het legitieme doel voorkeuren op te slaan die niet door de abonnee of gebruiker zijn aangevraagd.'],
+      ['s', 'Statistieken', 'De technische opslag of toegang die uitsluitend voor statistische doeleinden wordt gebruikt.'],
+      ['m', 'Marketing', 'De technische opslag of toegang is nodig om gebruikersprofielen op te stellen voor het verzenden van reclame, of om de gebruiker op een site of over verschillende sites te volgen voor soortgelijke marketingdoeleinden.']
+    ];
+    var box = document.createElement('div');
+    box.id = 'ccBox'; box.className = 'cc';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ccT'); box.setAttribute('aria-describedby', 'ccM');
+    box.setAttribute('data-nosnippet', '');
+    box.innerHTML = '<p class="cc-t" id="ccT">Beheer toestemming</p>' +
+      '<p class="cc-m" id="ccM">Om de beste ervaringen te bieden, gebruiken wij technologieën zoals cookies om informatie over je apparaat op te slaan en/of te raadplegen. Door in te stemmen met deze technologieën kunnen wij gegevens zoals surfgedrag of unieke ID\'s op deze site verwerken. Als je geen toestemming geeft of je toestemming intrekt, kan dit een nadelige invloed hebben op bepaalde functies en mogelijkheden.</p>' +
+      '<div class="cc-cats" hidden>' + cats.map(function (c) {
+        return '<label class="cc-cat"><span class="cc-row"><span class="cc-name">' + c[1] + '</span>' +
+          (c[3] ? '<span class="cc-always">Altijd actief</span>' : '<input type="checkbox" data-k="' + c[0] + '">') +
+          '</span><span class="cc-desc">' + c[2] + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="cc-btns"><button type="button" class="cc-btn cc-acc" data-a="acc">Accepteren</button>' +
+      '<button type="button" class="cc-btn" data-a="rej">Weigeren</button>' +
+      '<button type="button" class="cc-btn" data-a="save" hidden>Voorkeuren opslaan</button>' +
+      '<button type="button" class="cc-more" data-a="pref">Bekijk voorkeuren</button></div>' +
+      '<p class="cc-links"><a href="cookiebeleid.html">Cookiebeleid</a><a href="privacy-beleid.html">Privacybeleid</a></p>';
+    document.body.appendChild(box);
+    var q = function (s) { return box.querySelector(s); };
+    var boxes = function () { return [].slice.call(box.querySelectorAll('input[data-k]')); };
+    var prefs = function (on) { q('.cc-cats').hidden = !on; q('[data-a=save]').hidden = !on; q('[data-a=pref]').hidden = on; };
+    var open = function (withPrefs) {
+      var c = C.get() || {};
+      boxes().forEach(function (i) { i.checked = !!c[i.getAttribute('data-k')]; });
+      prefs(!!withPrefs); box.classList.add('is-open');
+    };
+    var close = function () { box.classList.remove('is-open'); };
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-a]') : null; if (!b) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'acc') { C.set({ s: 1, m: 1, p: 1 }); close(); }
+      else if (a === 'rej') { C.set({}); close(); }
+      else if (a === 'pref') prefs(true);
+      else if (a === 'save') { var c = {}; boxes().forEach(function (i) { c[i.getAttribute('data-k')] = i.checked; }); C.set(c); close(); }
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-cc-open]') : null;
+      if (t) { e.preventDefault(); open(true); }
+    });
+    if (!C.get()) open(false);
   })();</script>
 <!-- CMS:CHROME:END -->
 </body>

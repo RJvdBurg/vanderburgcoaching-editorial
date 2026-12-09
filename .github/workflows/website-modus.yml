@@ -1,0 +1,36 @@
+# Eén klik om vanderburgcoaching.com om te zetten (of terug te zetten).
+# GitHub -> Actions -> "Website-modus" -> Run workflow -> kies live of wordpress.
+# Cloudflare Workers Builds rolt de wijziging daarna binnen ongeveer een minuut uit.
+name: Website-modus
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'Wat moet vanderburgcoaching.com tonen?'
+        type: choice
+        required: true
+        options:
+          - live
+          - wordpress
+permissions:
+  contents: write
+concurrency: website-modus
+jobs:
+  modus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Modus instellen (controleert ook dat het domein via Cloudflare loopt)
+        run: node scripts/site-mode.mjs "${{ inputs.modus }}"
+      - name: Opslaan in GitHub (start de uitrol)
+        run: |
+          if git diff --quiet; then echo "Stond al op ${{ inputs.modus }}, niets te doen."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Website-modus: ${{ inputs.modus }}"
+          git push
+          echo "### vanderburgcoaching.com -> ${{ inputs.modus }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Uitrol via Cloudflare Workers Builds start nu (ongeveer 1 minuut)." >> "$GITHUB_STEP_SUMMARY"
