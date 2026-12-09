@@ -216,5 +216,13 @@
       "SI",
       "SK"
     ]
+  },
+  "share": {
+    "base": "https://vanderburgcoaching.com/",
+    "image": "assets/share.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Deborah van der Burg, relatietherapeut en coach in Noordwijk",
+    "pages": {}
   }
 }
