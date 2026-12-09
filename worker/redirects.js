@@ -23,11 +23,17 @@ export const REDIRECTS = {
   '/relatietherapie': '/relatietherapie.html',
   '/kennismaking': '/kennismaking.html',
   '/diensten': '/aanbod.html',
+  // gevonden in Search Console (9-12-2026), niet in de WordPress-sitemap
+  '/individuele-coaching-noordwijk': '/individuele-coaching.html',
+  '/aanpak': '/werkwijze.html',
   // archieven
   '/category/uncategorized': '/artikelen.html',
   '/tag/coaching': '/coaching.html',
   '/tag/expertise': '/methode.html',
   '/tag/noordwijk': '/werkgebied.html',
+  '/tag/expertises': '/methode.html',
+  '/tag/indidivueel': '/coaching.html',
+  '/tag/diensten': '/aanbod.html',
   '/author/admin': '/over-deborah.html',
   // Yoast-sitemaps
   '/sitemap_index.xml': '/sitemap.xml',
@@ -41,4 +47,4 @@ export const REDIRECTS = {
 
 // Alleen WordPress-techniek: bestaat niet meer -> 410 Gone (duidelijk signaal voor Google en bots).
 export const GONE_PREFIXES = ['/wp-content/', '/wp-includes/', '/wp-json', '/wp-admin', '/wp-login.php', '/xmlrpc.php',
-  '/feed', '/comments/feed', '/wp-cron.php', '/wp-sitemap'];
+  '/feed', '/comments/feed', '/wp-cron.php', '/wp-sitemap', '/tickets-checkout', '/tickets-order'];
