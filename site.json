@@ -13,10 +13,6 @@
       "label": "Home"
     },
     {
-      "href": "over-deborah.html",
-      "label": "Over Deborah"
-    },
-    {
       "href": "aanbod.html",
       "label": "Aanbod",
       "sub": [
@@ -55,6 +51,10 @@
           "label": "Tarieven"
         }
       ]
+    },
+    {
+      "href": "over-deborah.html",
+      "label": "Over Deborah"
     },
     {
       "href": "artikelen.html",
