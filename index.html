@@ -1493,6 +1493,17 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .legal-page .prose h2{font-size:1.5rem}
 .legal-page .prose ul{list-style:disc}
 
+/* Homepage-hero op telefoon en tablet (user 2026-12-15): tekst stond over het gezicht.
+   Nu gestapeld binnen één schermhoogte: foto bovenaan (vult de ruimte, gezicht vrij, loopt onderaan zacht over
+   in diepgroen), tekst eronder; onderaan 95px vrij zodat de WhatsApp-knop de knop niet bedekt. */
+@media(max-width:850px){
+  .hp-hero{position:relative;display:flex;flex-direction:column;align-items:stretch;height:100svh;min-height:680px;max-height:1000px;background:var(--purple)}
+  .hp-hero-photo{position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:240px;width:100%;height:auto;object-fit:cover;object-position:38% 28%;
+    filter:brightness(.86) saturate(.78);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .hp-hero-wash{inset:0 0 auto 0;height:150px;z-index:1;background:linear-gradient(180deg,rgba(4,44,47,.6),rgba(4,44,47,0))}
+  .hp-hero-inner{position:relative;z-index:2;flex:0 0 auto;margin:-36px auto 0;padding:0 0 95px}
+}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
