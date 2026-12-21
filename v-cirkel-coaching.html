@@ -566,14 +566,14 @@ h1,h2,h3,h4,.hero-bg h1,.hero h1,.sec-head h2,.cta-banner h2,.help-card h3,.imgb
 /* ═══════════════════════════════════════════════════════════════════
    EXACT MERK-PALET (brand board) + pill-buttons
    #021A1C diep teal · #214846 vergrijsd groen · #5F726C natuurlijk groen
-   #CBB89F warm beige · #F8F5ED licht crème
+   #D4B072 goud (was #CBB89F warm beige) · #F8F5ED licht crème
    ═══════════════════════════════════════════════════════════════════ */
 :root{
   --purple:#021A1C; --purple-600:#032326; --purple-900:#021A1C; --purple-50:#E8EEEA;
   --pink:#021A1C; --pink-hover:#214846;
   --green2:#214846; --teal:#5F726C; --teal-50:#E8ECE9;
-  --beige:#CBB89F; --gold:#CBB89F;
-  --n0:#FFFDF7; --n50:#F8F5ED; --n100:#ECE7DB; --n200:#CBB89F;
+  --beige:#D4B072; --gold:#D4B072; /* 2026-12-21: goudener (user koos B), was #CBB89F */
+  --n0:#FFFDF7; --n50:#F8F5ED; --n100:#ECE7DB; --n200:#D4B072;
   --grad:linear-gradient(120deg,#021A1C,#214846);
   --grad-soft:linear-gradient(180deg,#F8F5ED,#EFEBE0);
 }
@@ -595,9 +595,9 @@ html,body{background:#F8F5ED}
 .btn-cta,.btn-primary,.site-header .cta.btn-cta{background:var(--beige);color:var(--purple);border:1.5px solid var(--beige)}
 .btn-cta:hover,.btn-primary:hover,.site-header .cta.btn-cta:hover{background:#D8C7AE;border-color:#D8C7AE;color:var(--purple)}
 .btn-ghost{background:transparent;border:1.5px solid var(--beige);color:var(--purple)}
-.btn-ghost:hover{background:rgba(203,184,159,.14);color:var(--purple)}
+.btn-ghost:hover{background:rgba(212,176,114,.14);color:var(--purple)}
 .hero-bg .btn-ghost,.hero .btn-ghost,.cta-banner .btn-ghost,.btn-white{color:var(--n50);border:1.5px solid var(--beige);background:transparent}
-.hero-bg .btn-ghost:hover,.hero .btn-ghost:hover,.cta-banner .btn-ghost:hover,.btn-white:hover{background:rgba(203,184,159,.16);color:var(--n50)}
+.hero-bg .btn-ghost:hover,.hero .btn-ghost:hover,.cta-banner .btn-ghost:hover,.btn-white:hover{background:rgba(212,176,114,.16);color:var(--n50)}
 .btn-cta::after,.btn-primary::after,.btn-ghost::after,.btn-white::after{content:"→";font-size:1.05em;line-height:1;margin-left:.15em}
 
 /* ── Typografie-spec (brand) ───────────────────────────────────────── */
@@ -642,20 +642,20 @@ html,body{background:#F8F5ED}
 .pillars{background:#F6F1E7;padding-block:clamp(2.6rem,5vw,3.6rem)}
 .pillars .container{display:grid;grid-template-columns:repeat(3,1fr)}
 .pillar{text-align:center;padding:1.4rem 2rem}
-.pillar + .pillar{border-left:1px solid rgba(203,184,159,.55)}
+.pillar + .pillar{border-left:1px solid rgba(212,176,114,.55)}
 .pillar .picon{display:block;width:46px;height:46px;margin:0 auto 1.1rem}
 .pillar .picon svg{width:100%;height:100%;fill:none;stroke:var(--beige);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .pillar h3{font-family:var(--fdisplay);font-weight:400;font-size:clamp(1.5rem,2.4vw,1.9rem);color:var(--purple);margin-bottom:.55rem;letter-spacing:-.01em}
 .pillar p{color:var(--n500);max-width:24ch;margin:0 auto;line-height:1.6}
 @media(max-width:760px){.pillars .container{grid-template-columns:1fr;gap:0}
-  .pillar+.pillar{border-left:none;border-top:1px solid rgba(203,184,159,.5)}}
+  .pillar+.pillar{border-left:none;border-top:1px solid rgba(212,176,114,.5)}}
 
 /* ── Sitemap-componenten: pillar-links, stappen, prose, checklist ─────── */
 .container.pillars{display:grid;grid-template-columns:repeat(3,1fr)}
 .container.pillars.two{grid-template-columns:repeat(2,1fr);max-width:760px}
 a.pillar{text-decoration:none;transition:.2s;border-radius:2px}
 a.pillar:hover h3{color:var(--green2)}
-a.pillar:hover{background:rgba(203,184,159,.08)}
+a.pillar:hover{background:rgba(212,176,114,.08)}
 .pill-link{display:inline-block;margin-top:.7rem;color:#9a855f;font-family:var(--fbody);font-weight:600;font-size:1rem;letter-spacing:.14em;text-transform:uppercase}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
 .step{padding:.4rem 0}
@@ -874,7 +874,7 @@ a.pillar:hover{background:rgba(203,184,159,.08)}
 .prac-note{font-size:1rem;color:var(--n500);line-height:1.5}
 .chooser{max-width:880px;margin:0 auto;border-top:1px solid rgba(161,116,43,.45)}
 .chooser a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5rem;padding:1.35rem .6rem;border-bottom:1px solid rgba(161,116,43,.45);text-decoration:none;transition:background .2s}
-.chooser a:hover{background:rgba(203,184,159,.14)}
+.chooser a:hover{background:rgba(212,176,114,.14)}
 .chooser .q{font-family:var(--fdisplay);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--purple);line-height:1.35}
 .chooser .a{font-family:var(--fbody);font-weight:600;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#8a744c;white-space:nowrap}
 .note-card{border:1px solid rgba(161,116,43,.45);background:#FFFDF7;padding:clamp(1.5rem,3vw,2.2rem)}
