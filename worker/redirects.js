@@ -29,6 +29,7 @@ export const REDIRECTS = {
   // samengevoegd op de nieuwe site (9-12-2026): één pagina per onderwerp voor Noordwijk
   '/relatietherapie.html': '/relaties.html',
   '/individuele-coaching.html': '/coaching.html',
+  '/test-relatietherapie.html': '/relaties.html',
   // archieven
   '/category/uncategorized': '/artikelen.html',
   '/tag/coaching': '/coaching.html',
