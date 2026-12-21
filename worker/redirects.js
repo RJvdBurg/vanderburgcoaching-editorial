@@ -30,6 +30,7 @@ export const REDIRECTS = {
   '/relatietherapie.html': '/relaties.html',
   '/individuele-coaching.html': '/coaching.html',
   '/test-relatietherapie.html': '/relaties.html',
+  '/test-coaching.html': '/coaching.html',
   // archieven
   '/category/uncategorized': '/artikelen.html',
   '/tag/coaching': '/coaching.html',
