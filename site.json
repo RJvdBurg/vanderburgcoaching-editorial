@@ -225,5 +225,31 @@
     "alt": "Deborah van der Burg, relatietherapeut en coach in Noordwijk",
     "pages": {}
   },
-  "footerLogo": "assets/vanderburg-logo-white-tight.svg"
+  "footerLogo": "assets/vanderburg-logo-white-tight.svg",
+  "landing": {
+    "test-relatietherapie.html": {
+      "nav": [
+        {
+          "href": "#herkenning",
+          "label": "Herkenning"
+        },
+        {
+          "href": "#aanpak",
+          "label": "Aanpak"
+        },
+        {
+          "href": "#over-mij",
+          "label": "Over mij"
+        },
+        {
+          "href": "#tarieven",
+          "label": "Tarieven"
+        }
+      ],
+      "cta": {
+        "label": "Plan kennismaking",
+        "href": "#contact"
+      }
+    }
+  }
 }
