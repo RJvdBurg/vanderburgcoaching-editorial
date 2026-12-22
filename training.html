@@ -1602,6 +1602,12 @@ a.pillar:hover{background:rgba(212,176,114,.08)}
   .lp-full .hero-photo{height:min(70svh,600px)}
   .hero.lp-full .lp-micro{justify-content:flex-start}
 }
+/* lp-full desktop: photo covers left 70% (stretch overrides .hero.split .hero-photo justify-self:end), fades to green on the right */
+@media(min-width:821px){
+  .lp-full .hero-photo{justify-self:stretch;right:auto;width:70%}
+  .lp-full .hero-photo img{object-position:35% 40%}
+  .lp-full .hero-photo::after{background:linear-gradient(90deg,rgba(2,26,28,.15) 0%,rgba(2,26,28,.3) 40%,rgba(2,26,28,.8) 72%,#021A1C 100%),linear-gradient(0deg,rgba(2,26,28,.5),transparent 45%)}
+}
 
 </style>
 <!-- CMS:THEMECSS:END -->
