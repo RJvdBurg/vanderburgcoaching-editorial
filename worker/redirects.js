@@ -33,6 +33,7 @@ export const REDIRECTS = {
   '/test-coaching.html': '/coaching.html',
   '/test-training.html': '/training.html',
   '/test-werkwijze.html': '/werkwijze.html',
+  '/test-training-hero.html': '/training.html',
   // archieven
   '/category/uncategorized': '/artikelen.html',
   '/tag/coaching': '/coaching.html',
