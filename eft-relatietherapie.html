@@ -1566,6 +1566,12 @@ a.pillar:hover{background:rgba(212,176,114,.08)}
 .ww-go{margin-top:auto;align-self:flex-start;font-size:1rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A744C;text-decoration:none;border-bottom:1px solid var(--beige);padding-bottom:.4rem}
 @media(max-width:980px){.ww-forms,.ww-core{grid-template-columns:1fr}}
 
+/* Brand grade for content photos (hero split + imgband): muted, deep-green toned */
+.hero-photo,.imgband-photo{position:relative;background:#021A1C}
+.hero-photo img,.imgband-photo img{filter:saturate(.58) sepia(.08) contrast(1.02) brightness(.86)}
+.hero-photo::before,.imgband-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#0d4a4e;mix-blend-mode:soft-light;opacity:.45}
+.hero-photo::after,.imgband-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,26,28,0) 45%,rgba(2,26,28,.36) 100%),radial-gradient(ellipse at 50% 35%,rgba(212,176,114,.10),rgba(2,26,28,.16) 75%)}
+
 </style>
 <!-- CMS:THEMECSS:END -->
 </head>
