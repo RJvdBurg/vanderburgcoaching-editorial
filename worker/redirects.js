@@ -3,12 +3,12 @@
 // vanderburgcoaching.com (WordPress) op 2026-12-09. Zie MIGRATIE.md voor de onderbouwing.
 export const REDIRECTS = {
   // pagina's (page-sitemap.xml)
-  '/v-crirkle-coaching': '/v-cirkel-coaching.html',
+  '/v-crirkle-coaching': '/methode.html#v-cirkel',
   '/individuele-coaching-voor-proffesionals': '/coaching.html',
   '/coaching-noordwijk': '/coaching.html',
   '/burn-out-en-stress-coaching': '/burn-out-stress-coaching.html',
   '/over-deborah': '/over-deborah.html',
-  '/eft-therapie': '/eft-relatietherapie.html',
+  '/eft-therapie': '/methode.html#eft',
   '/relatietherapie-katwijk': '/relatietherapie-katwijk.html',
   '/tarieven': '/tarieven.html',
   '/cookiebeleid-eu': '/cookiebeleid.html',
@@ -19,7 +19,7 @@ export const REDIRECTS = {
   // bericht (post-sitemap.xml): V-Cirkel + EFT -> methode
   '/expertises': '/methode.html',
   // werden intern gelinkt maar gaven 404 of een eigen WP-redirect
-  '/eft-relatietherapie': '/eft-relatietherapie.html',
+  '/eft-relatietherapie': '/methode.html#eft',
   '/relatietherapie': '/relaties.html',
   '/kennismaking': '/kennismaking.html',
   '/diensten': '/aanbod.html',
@@ -29,6 +29,10 @@ export const REDIRECTS = {
   // samengevoegd op de nieuwe site (9-12-2026): één pagina per onderwerp voor Noordwijk
   '/relatietherapie.html': '/relaties.html',
   '/individuele-coaching.html': '/coaching.html',
+  // samengevoegd in methode (22-12-2026): V-Cirkel en EFT als secties op de methodepagina
+  '/v-cirkel-coaching.html': '/methode.html#v-cirkel',
+  '/v-cirkel-coaching': '/methode.html#v-cirkel',
+  '/eft-relatietherapie.html': '/methode.html#eft',
   '/test-relatietherapie.html': '/relaties.html',
   '/test-coaching.html': '/coaching.html',
   '/test-training.html': '/training.html',
